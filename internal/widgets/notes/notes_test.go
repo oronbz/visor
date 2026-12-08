@@ -328,3 +328,21 @@ func TestJAndKScrollTheFocusedNote(t *testing.T) {
 		t.Fatalf("after k g k: %q", got)
 	}
 }
+
+func TestNotesDrawsRightToLeftTextInDisplayOrder(t *testing.T) {
+	md := "זה כתובת בעברית\nGETT-123 תיקון באג\nפגישה ב 10 בבוקר (חשוב)\nזה משפט ארוך בעברית שעובר את הקצה של המסך\n"
+	h := withNotes(t, md, hosttest.Options{Width: 30, Height: 9})
+
+	want := []string{
+		"│ תירבעב תבותכ הז            │",
+		"│ GETT-123 גאב ןוקית         │",
+		"│ (בושח) רקובב 10 ב השיגפ    │",
+		"│ רבועש תירבעב ךורא טפשמ הז  │",
+		"│ ךסמה לש הצקה תא            │",
+	}
+	for i, w := range want {
+		if got := h.Line(1 + i); got != w {
+			t.Errorf("row %d = %q, want %q", 1+i, got, w)
+		}
+	}
+}

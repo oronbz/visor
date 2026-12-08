@@ -216,7 +216,7 @@ func styled(th theme.Theme, spans []widget.Span, w int) string {
 }
 
 func fit(s string, w int, center bool) string {
-	s = ansi.Truncate(s, w, "…")
+	s = visual(ansi.Truncate(s, w, "…"))
 	gap := w - lipgloss.Width(s)
 	left := 0
 	if center {

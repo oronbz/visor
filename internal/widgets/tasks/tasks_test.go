@@ -482,3 +482,11 @@ func selected(t *testing.T, h *hosttest.Host) string {
 	}
 	return got
 }
+
+func TestARightToLeftTitleIsDrawnInDisplayOrderInsideItsColumn(t *testing.T) {
+	h := withTasks(t, "- [ ] לחדש דרכון due:2026-10-20\n", hosttest.Options{Width: 40, Height: 7})
+
+	if got, want := h.Line(1), "│ ○ ןוכרד שדחל                     Tue │"; got != want {
+		t.Errorf("row = %q, want %q", got, want)
+	}
+}

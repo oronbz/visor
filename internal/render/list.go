@@ -135,10 +135,10 @@ func itemsBody(th theme.Theme, p widget.Payload, l List, w, h int) []string {
 }
 
 func header(th theme.Theme, group string, w int) string {
-	text := ansi.Truncate(group, w, "…")
+	text := visual(ansi.Truncate(group, w, "…"))
 	rule := max(0, w-ansi.StringWidth(text)-1)
 	if rule == 0 {
-		return fit(th.Fg(theme.Dim).Bold(true).Render(text), w, false)
+		return fit(th.Fg(theme.Dim).Bold(true).Render(group), w, false)
 	}
 	return th.Fg(theme.Dim).Bold(true).Render(text) + " " + th.Fg(theme.Line).Render(strings.Repeat("─", rule))
 }
@@ -170,7 +170,7 @@ func row(th theme.Theme, p widget.Payload, item int, widths []int, w int, select
 		if fs := p.Items[item].Fields; c < len(fs) {
 			f = fs[c]
 		}
-		text := ansi.Truncate(fieldText(th, f, bg, selected, fieldBars(f, cw, p.Columns[c].Flex)), cw, "…")
+		text := visual(ansi.Truncate(fieldText(th, f, bg, selected, fieldBars(f, cw, p.Columns[c].Flex)), cw, "…"))
 		gap := bg.Render(strings.Repeat(" ", cw-ansi.StringWidth(text)))
 		if p.Columns[c].Right {
 			b.WriteString(gap + text)
